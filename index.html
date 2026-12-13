@@ -289,7 +289,7 @@ body.lock{overflow:hidden}
     <h1>Productos mexicanos en Bakersfield</h1>
     <p class="sub">Chiles secos, hojas para tamales, Maseca, frijol, maíz, semillas y desechables — para tu casa y para tu negocio.</p>
 <div class="buscador"><input id="buscador" type="search" placeholder="Buscar producto: sal, pistacho, guajillo…" aria-label="Buscar producto"></div>
-<div style="margin:8px 0"><button type="button" id="idiomaEs">Español</button> <button type="button" id="idiomaEn">English</button></div>
+<div style="margin:8px 0"><button type="button" id="idiomaEs" style="font-size:18px;padding:10px 18px;font-weight:bold">Español</button> <button type="button" id="idiomaEn" style="font-size:18px;padding:10px 18px;font-weight:bold">English</button></div>
 
     <div class="hero-btns">
       <a class="btn btn-wa" data-pedir="Hola Rinmar, quiero hacer un pedido" href="https://api.whatsapp.com/send?phone=16612447037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>Pedir por WhatsApp</a>
@@ -1196,6 +1196,9 @@ window.addEventListener('load', function(){
     if(e.target.id==='idiomaEn') traducir(true);
     if(e.target.id==='idiomaEs') traducir(false);
   });
+  var be=document.getElementById('idiomaEn'), bs=document.getElementById('idiomaEs');
+  if(be) be.addEventListener('click',function(){traducir(true);});
+  if(bs) bs.addEventListener('click',function(){traducir(false);});
 })();
 </script>
 </body>
