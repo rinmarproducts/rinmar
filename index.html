@@ -1136,7 +1136,7 @@ window.addEventListener('load', function(){
     function filtrar(){
       var q=norm(inp.value.trim()), visibles=0;
       document.querySelectorAll('.card,.row,.mrow,.feature').forEach(function(c){
-        var ok=!q || norm(c.textContent).indexOf(q)>-1;
+        var texto=norm(c.textContent); var ok=!q || texto.indexOf(q)>-1 || texto.indexOf(q.replace(/s$/,''))>-1;
         c.style.setProperty('display', ok?'':'none','important');
         if(ok) visibles++;
       });
