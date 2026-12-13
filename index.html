@@ -1182,7 +1182,20 @@ window.addEventListener('load', function(){
   var dic={
     'Chiles secos':'Dried chiles','Hojas para tamales':'Corn husks for tamales','Granos y costales':'Grains and sacks','Semillas y más':'Seeds and more','Desechables para negocios':'Disposables for businesses','Mayoreo para taquerías y restaurantes':'Wholesale for taquerias and restaurants','Mi carrito':'My cart','Buscar producto: sal, pistacho, guajillo…':'Search product: salt, pistachio, guajillo…','Agregar':'Add','Pedir por WhatsApp':'Order on WhatsApp','Enviar pedido por WhatsApp':'Send order on WhatsApp','Chiles secos, hojas para tamales, Maseca, frijol, maíz, semillas y desechables — para tu casa y para tu negocio.':'Dried chiles, corn husks for tamales, Maseca, beans, corn, seeds and disposables — for your home and your business.','Antes de venir, llamar por favor':'Please call before coming','Entrega a domicilio local en Bakersfield · $1 la milla':'Local delivery in Bakersfield · $1 per mile'
   };
-  function traducir(en){
+
+  var frases=[
+    ['Pedir por WhatsApp','Order on WhatsApp'],['Llamar','Call'],['Cómo llegar','Directions'],['Horario','Hours'],['Lunes a sábado','Monday to Saturday'],['Antes de venir, llamar por favor','Please call before coming'],['Entrega a domicilio local en Bakersfield','Local delivery in Bakersfield'],['la milla','per mile'],['Agregar costal','Add sack'],['Agregar','Add'],['Paquete','Package'],['Costal','Sack'],['paquete','package'],['libra','pound'],['libras','pounds'],['Promo hasta el domingo 13 · antes','Promo through Sunday 13 · was'],['La más grande, para tamales bien hechos','The largest, for well-made tamales'],['Sello azul','Blue seal'],['Enconchada premium','Premium husk'],['También tenemos','We also have'],['Pregunta por tu lista completa','Ask for your complete list'],['Mi carrito','My cart'],['Vaciar','Clear'],['Nombre','Name'],['Recoger','Pickup'],['Entrega a domicilio','Home delivery'],['Dirección','Address'],['Calcular millas','Calculate miles'],['Enviar pedido por WhatsApp','Send order on WhatsApp'],['Copiar mi pedido','Copy my order'],['Total','Total']
+  ];
+  function traducirFrases(en){
+    document.querySelectorAll('h1,h2,h3,p,button,span,a,label,div').forEach(function(el){
+      if(el.children.length) return;
+      var t=el.textContent;
+      frases.forEach(function(par){ t = en ? t.split(par[0]).join(par[1]) : t.split(par[1]).join(par[0]); });
+      el.textContent=t;
+    });
+  }
+
+  function traducir(en){ traducirFrases(en);
     document.querySelectorAll('h2,h3,button,p,span,div').forEach(function(el){
       if(el.children.length) return;
       var t=el.textContent.trim();
