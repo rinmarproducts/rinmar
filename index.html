@@ -576,22 +576,21 @@ function row(p){
 function fill(id, items, fn){ document.getElementById(id).innerHTML = items.map(fn).join(''); }
 
 fill('grid-chiles', [
-  {nombre:'Chile guajillo', img:'guajillo.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
-  {nombre:'Chile ancho pasilla', img:'ancho.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
-  {nombre:'Chile de árbol tostado', img:'arbol.jpg', precio:'$6.30', uni:'/ libra', antes:'$7'},
-  {nombre:'Chile California', img:'california.jpg', precio:'$6.30', uni:'/ libra', antes:'$7'},
-  {nombre:'Chile pulla', img:'pulla.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
-  {nombre:'Chile morita', img:'morita.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
-  {nombre:'Chile negro', img:'negro.jpg', precio:'$9.90', uni:'/ libra', antes:'$11'},
+  {nombre:'Chile guajillo', img:'guajillo-plato.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
+  {nombre:'Chile ancho pasilla', img:'ancho-plato.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
+  {nombre:'Chile de árbol tostado', img:'arbol-plato.jpg', precio:'$6.30', uni:'/ libra', antes:'$7'},
+  {nombre:'Chile California', img:'california-plato.jpg', precio:'$6.30', uni:'/ libra', antes:'$7'},
+  {nombre:'Chile pulla', img:'pulla-plato.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
+  {nombre:'Chile morita', img:'morita-plato.jpg', precio:'$7.20', uni:'/ libra', antes:'$8'},
+  {nombre:'Chile negro', img:'negro-plato.jpg', precio:'$9.90', uni:'/ libra', antes:'$11'},
   {nombre:'Chile chiltepín bolsa 2 oz', img:'chiltepin.jpg', det:'Bolsa de 2 oz, el picoso de la casa', precio:'$9', uni:'/ bolsa 2 oz'},
-  {nombre:'Chile cascabel', img:'cascabel.jpg', precio:'$13', uni:'/ libra'}
+  {nombre:'Chile cascabel', img:'cascabel-plato.jpg', precio:'$13', uni:'/ libra'},
+  {nombre:'Chile mulato', img:'mulato-plato.jpg', precio:'$9', uni:'/ libra', antes:'$10'},
+  {nombre:'Chile japonés', img:'japones-plato.jpg', precio:'$5', uni:'/ libra'},
+  {nombre:'Chile chiltepín', img:'chiltepin.jpg', det:'El picoso de la casa', precio:'$50', uni:'/ libra'}
 ], card);
 
-fill('rows-chiles', [
-  {nombre:'Chile mulato', precio:'$9', uni:'/ libra', antes:'$10'},
-  {nombre:'Chile japonés', precio:'$5', uni:'/ libra'},
-  {nombre:'Chile chiltepín', det:'El picoso de la casa', precio:'$50', uni:'/ libra'}
-], row);
+fill('rows-chiles', [], row);
 
 fill('grid-hojas', [
   {nombre:'Hoja Selecta Jumbo', img:'hoja-selecta.jpg', det:'La más grande, para tamales bien hechos', precio:'$11.70', uni:'/ paquete 1 lb', antes:'$13', alt:'Costal 24 paquetes: $245', altPrecio:245, altEtiqueta:'costal de 24 paquetes'},
