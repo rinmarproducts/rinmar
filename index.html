@@ -466,9 +466,9 @@ body.lock{overflow:hidden}
           <label class="flabel" for="direccion">Dirección de entrega</label>
           <input type="text" id="direccion" placeholder="Calle y número, Bakersfield" autocomplete="street-address" aria-describedby="direccionError">
           <p class="field-error" id="direccionError" role="alert" hidden>Escribe tu dirección para ver la distancia y calcular la entrega.</p>
-          <a class="maps-dist-btn" id="verDistancia" href="https://www.google.com/maps/dir/6820+Betty+St+Bakersfield+CA+93307/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Ver distancia en Google Maps</a>
-          <p class="maps-help">Se abre Google Maps con la ruta desde Rinmar (6820 Betty St) hasta tu dirección. Mira cuántas millas marca y escríbelas aquí. Si se te complica, déjalo vacío: Rinmar te confirma la entrega por WhatsApp.</p>
-          <label class="flabel" for="millas">¿Cuántas millas te marca Google Maps? <small>(si no sabes, déjalo vacío)</small></label>
+          <a class="maps-dist-btn" id="verDistancia" href="https://www.google.com/maps/dir/6820+Betty+St+Bakersfield+CA+93307/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Calcular millas</a>
+          <p class="maps-help">Escribe tu dirección y aprieta “Calcular millas”: el catálogo calcula la distancia desde Rinmar (6820 Betty St) y suma la entrega solo. Si no se puede calcular, puedes verla en Google Maps y escribirla.</p>
+          <label class="flabel" for="millas">Millas de entrega <small>(se calculan solas; si no, escríbelas)</small></label>
           <input type="text" id="millas" placeholder="Ej. 5.3" inputmode="decimal" autocomplete="off" aria-describedby="millasError">
           <p class="field-error" id="millasError" role="alert" hidden>Escribe las millas que te marca Google Maps para sumar la entrega a tu total.</p>
           <p class="entrega-calc" id="entregaCalc" aria-live="polite">La entrega cuesta $1 por milla.</p>
@@ -862,6 +862,37 @@ document.addEventListener('keydown', function(e){
 document.getElementById('vaciar').addEventListener('click', function(){
   carrito = {}; orden = []; renderCart();
 });
+
+
+/* distancia automática: geocodifica la dirección y calcula la ruta en millas */
+var ORIGEN_RINMAR = {lat:35.3733, lon:-119.0187};
+function calcularMillasAuto(){
+  var dir = document.getElementById('direccion').value.trim();
+  var btn = document.getElementById('verDistancia');
+  if(!dir){ mostrarError('direccionError', true); document.getElementById('direccion').focus(); return; }
+  btn.textContent = 'Calculando…';
+  var q = encodeURIComponent(dir + ', Bakersfield, CA');
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + q)
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.length) throw new Error('sin resultado');
+      var lat = res[0].lat, lon = res[0].lon;
+      var ruta = 'https://router.project-osrm.org/route/v1/driving/' + ORIGEN_RINMAR.lon + ',' + ORIGEN_RINMAR.lat + ';' + lon + ',' + lat + '?overview=false';
+      return fetch(ruta).then(function(r){ return r.json(); });
+    })
+    .then(function(ruta){
+      if(!ruta.routes || !ruta.routes.length) throw new Error('sin ruta');
+      var millas = ruta.routes[0].distance / 1609.344;
+      document.getElementById('millas').value = millas.toFixed(1);
+      guardarCarrito(); actualizar();
+      btn.textContent = 'Calcular millas';
+    })
+    .catch(function(){
+      btn.textContent = 'Calcular millas';
+      window.open('https://www.google.com/maps/dir/6820+Betty+St+Bakersfield+CA+93307/' + encodeURIComponent(dir), '_blank');
+    });
+}
+document.getElementById('verDistancia').addEventListener('click', function(e){ e.preventDefault(); calcularMillasAuto(); });
 
 /* formulario: nombre / entrega / dirección / millas actualizan el mensaje */
 ['nombre', 'direccion', 'millas'].forEach(function(fid){
