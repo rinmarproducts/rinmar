@@ -1143,6 +1143,7 @@ window.addEventListener('load', function(){
       var sr=document.getElementById('sinResultados'); if(sr) sr.style.display=visibles?'none':'block';
     }
     inp.addEventListener('input', filtrar); inp.addEventListener('keyup', filtrar);
+    inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ filtrar(); inp.blur(); } });
   }
   var visor=document.getElementById('visor'), vimg=document.getElementById('visorImg');
   document.addEventListener('click', function(e){
