@@ -1127,5 +1127,51 @@ document.querySelectorAll('[data-pedir]').forEach(function(a){
 })();
 </script>
 <div class="visor" id="visor"><button class="cerrar" id="visorCerrar" aria-label="Cerrar">×</button><img id="visorImg" alt="Foto del producto"><div class="ayuda">Aprieta dos veces o junta los dedos para acercar</div></div>
+
+<script>
+window.addEventListener('load', function(){
+  function norm(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  var inp=document.getElementById('buscador');
+  if(inp){
+    function filtrar(){
+      var q=norm(inp.value.trim()), visibles=0;
+      document.querySelectorAll('.card').forEach(function(c){
+        var ok=!q || norm(c.textContent).indexOf(q)>-1;
+        c.style.setProperty('display', ok?'':'none','important');
+        if(ok) visibles++;
+      });
+      var sr=document.getElementById('sinResultados'); if(sr) sr.style.display=visibles?'none':'block';
+    }
+    inp.addEventListener('input', filtrar); inp.addEventListener('keyup', filtrar);
+  }
+  var visor=document.getElementById('visor'), vimg=document.getElementById('visorImg');
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    if(t && t.tagName==='IMG' && t.closest && t.closest('.card') && visor && vimg){ vimg.src=t.src; visor.classList.add('abierto'); }
+  });
+  var btn=document.getElementById('verDistancia');
+  if(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopImmediatePropagation();
+      var dir=document.getElementById('direccion').value.trim();
+      if(!dir) return;
+      btn.textContent='Calculando…';
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(dir+', Bakersfield, CA'))
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(!res.length) throw 0;
+        var la=parseFloat(res[0].lat), lo=parseFloat(res[0].lon);
+        var R=3958.8, dLa=(la-35.3733)*Math.PI/180, dLo=(lo+119.0187)*Math.PI/180;
+        var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(35.3733*Math.PI/180)*Math.cos(la*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+        var millas=2*R*Math.asin(Math.sqrt(a))*1.3;
+        var mi=document.getElementById('millas'); mi.value=millas.toFixed(1);
+        mi.dispatchEvent(new Event('input',{bubbles:true}));
+        btn.textContent='Calcular millas';
+      })
+      .catch(function(){ btn.textContent='Calcular millas'; });
+    }, true);
+  }
+});
+</script>
 </body>
 </html>
