@@ -1113,7 +1113,7 @@ document.querySelectorAll('[data-pedir]').forEach(function(a){
   ['input','keyup','change'].forEach(function(ev){ inp.addEventListener(ev, function(){
     var q=norm(inp.value.trim());
     var visibles=0;
-    document.querySelectorAll('.card').forEach(function(c){
+    document.querySelectorAll('.card,.row,.mrow,.feature').forEach(function(c){
       var ok = !q || norm(c.textContent).indexOf(q)>-1;
       c.style.setProperty('display', ok ? '' : 'none', 'important');
       if(ok) visibles++;
@@ -1135,7 +1135,7 @@ window.addEventListener('load', function(){
   if(inp){
     function filtrar(){
       var q=norm(inp.value.trim()), visibles=0;
-      document.querySelectorAll('.card').forEach(function(c){
+      document.querySelectorAll('.card,.row,.mrow,.feature').forEach(function(c){
         var ok=!q || norm(c.textContent).indexOf(q)>-1;
         c.style.setProperty('display', ok?'':'none','important');
         if(ok) visibles++;
@@ -1147,8 +1147,9 @@ window.addEventListener('load', function(){
   var visor=document.getElementById('visor'), vimg=document.getElementById('visorImg');
   document.addEventListener('click', function(e){
     var t=e.target;
-    if(t && t.tagName==='IMG' && t.closest && t.closest('.card') && visor && vimg){ vimg.src=t.src; visor.classList.add('abierto'); }
+    if(t && t.tagName==='IMG' && t.closest && t.closest('.card,.feature') && visor && vimg){ vimg.src=t.currentSrc||t.src; visor.classList.add('abierto'); }
   });
+  var cerrarV=document.getElementById('visorCerrar'); if(cerrarV) cerrarV.addEventListener('click', function(){ visor.classList.remove('abierto'); });
   var btn=document.getElementById('verDistancia');
   if(btn){
     btn.addEventListener('click', function(e){
