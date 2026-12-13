@@ -870,7 +870,7 @@ function calcularMillasAuto(){
   var dir = document.getElementById('direccion').value.trim();
   var btn = document.getElementById('verDistancia');
   if(!dir){ mostrarError('direccionError', true); document.getElementById('direccion').focus(); return; }
-  btn.textContent = 'Calculando…';
+  btn.textContent = 'Calculando…'; mostrarError('direccionError', false);
   var q = encodeURIComponent(dir + ', Bakersfield, CA');
   fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + q)
     .then(function(r){ return r.json(); })
@@ -884,7 +884,7 @@ function calcularMillasAuto(){
       if(!ruta.routes || !ruta.routes.length) throw new Error('sin ruta');
       var millas = ruta.routes[0].distance / 1609.344;
       document.getElementById('millas').value = millas.toFixed(1);
-      guardarCarrito(); actualizar();
+      guardarEstado(); renderCart();
       btn.textContent = 'Calcular millas';
     })
     .catch(function(){
