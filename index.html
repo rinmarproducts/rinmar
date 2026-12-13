@@ -1137,7 +1137,7 @@ window.addEventListener('load', function(){
     function filtrar(){
       var q=norm(inp.value.trim()), visibles=0;
       document.querySelectorAll('.card,.row,.mrow,.feature').forEach(function(c){
-        var texto=norm(c.textContent); var palabras=q.split(/\s+/).filter(Boolean); var ok=!q || palabras.every(function(w){ return texto.indexOf(w)>-1 || texto.indexOf(w.replace(/s$/,''))>-1; });
+        var texto=norm(c.textContent); var palabras=q.split(/\s+/).filter(Boolean); var ok=!q || palabras.some(function(w){ return texto.indexOf(w)>-1 || texto.indexOf(w.replace(/s$/,''))>-1; });
         c.style.setProperty('display', ok?'':'none','important');
         if(ok) visibles++;
       });
