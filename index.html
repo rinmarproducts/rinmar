@@ -266,6 +266,14 @@ body.lock{overflow:hidden}
 .copy-fallback label{display:block;font-weight:800;font-size:14px;color:var(--cafe);margin-bottom:6px}
 .copy-fallback textarea{width:100%;min-height:110px;max-height:150px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.45;resize:vertical}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.drawer,.overlay,.toast{transition:none}.cart-btn.pop{animation:none}}
+
+/* visor de foto grande con zoom */
+.visor{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:999;flex-direction:column}
+.visor.abierto{display:flex}
+.visor img{max-width:96vw;max-height:82vh;touch-action:none;transition:transform .15s}
+.visor .cerrar{position:absolute;top:14px;right:16px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px}
+.visor .ayuda{color:#fff;margin-top:10px;font-size:14px}
+.card img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -1072,6 +1080,24 @@ document.querySelectorAll('[data-pedir]').forEach(function(a){
   a.target = '_blank';
   a.rel = 'noopener';
 });
+
+/* tocar la foto del producto la abre grande con zoom */
+(function(){
+  var visor=document.getElementById('visor'), img=document.getElementById('visorImg');
+  var escala=1, dist0=0, esc0=1;
+  function abrir(src, alt){ img.src=src; img.alt=alt||''; escala=1; img.style.transform='scale(1)'; visor.classList.add('abierto'); }
+  function cerrar(){ visor.classList.remove('abierto'); }
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    if(t && t.tagName==='IMG' && t.closest && t.closest('.card')) abrir(t.src, t.alt);
+  });
+  document.getElementById('visorCerrar').addEventListener('click', cerrar);
+  visor.addEventListener('click', function(e){ if(e.target===visor) cerrar(); });
+  img.addEventListener('dblclick', function(){ escala = escala>1 ? 1 : 2.5; img.style.transform='scale('+escala+')'; });
+  img.addEventListener('touchstart', function(e){ if(e.touches.length===2){ dist0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); esc0=escala; } }, {passive:true});
+  img.addEventListener('touchmove', function(e){ if(e.touches.length===2 && dist0){ var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); escala=Math.min(4, Math.max(1, esc0*d/dist0)); img.style.transform='scale('+escala+')'; } }, {passive:true});
+})();
 </script>
+<div class="visor" id="visor"><button class="cerrar" id="visorCerrar" aria-label="Cerrar">×</button><img id="visorImg" alt="Foto del producto"><div class="ayuda">Aprieta dos veces o junta los dedos para acercar</div></div>
 </body>
 </html>
