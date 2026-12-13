@@ -612,14 +612,14 @@ fill('rows-desechables', [
 ], row);
 
 var mayoreo = [
-  {nombre:'Chile de árbol tostado', precio:'$3.50', uni:'/ lb'},
-  {nombre:'Chile California', precio:'$4.50', uni:'/ lb'},
-  {nombre:'Chile pulla', precio:'$4.50', uni:'/ lb'},
-  {nombre:'Chile morita', precio:'$5.00', uni:'/ lb'},
+  {nombre:'Chile California', det:'Caja completa de 25 lb', precio:'$90', uni:'/ caja'},
+  {nombre:'Chile de árbol tostado', det:'Caja completa de 25 lb', precio:'$110', uni:'/ caja'},
+  {nombre:'Chile pulla', det:'Caja completa de 25 lb', precio:'$115', uni:'/ caja'},
   {nombre:'Chile guajillo', det:'Caja completa de 25 lb', precio:'$135', uni:'/ caja'},
-  {nombre:'Chile ancho pasilla', precio:'$6.00', uni:'/ lb'},
-  {nombre:'Chile mulato', precio:'$6.00', uni:'/ lb'},
-  {nombre:'Chile negro', precio:'$7.50', uni:'/ lb'}
+  {nombre:'Chile ancho pasilla', det:'Caja completa de 25 lb', precio:'$135', uni:'/ caja'},
+  {nombre:'Chile negro', det:'Caja completa de 25 lb', precio:'$190', uni:'/ caja'},
+  {nombre:'Chile morita', precio:'$5.00', uni:'/ lb'},
+  {nombre:'Chile mulato', precio:'$6.00', uni:'/ lb'}
 ];
 document.getElementById('mtab').innerHTML = mayoreo.map(function(p){
   var caja = p.uni === '/ caja' ? numPrecio(p.precio) : numPrecio(p.precio) * 25;
