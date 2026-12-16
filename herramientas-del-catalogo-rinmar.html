@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Herramientas del catálogo Rinmar</title>
+<style>
+  :root{
+    --bg:#fdfaf6; --surface:#ffffff; --ink:#2b1a10; --muted:#6f5a4a;
+    --cafe:#5b3418; --cafe-ink:#fff7ec; --chile:#b42318; --chile-dark:#8f1b12;
+    --gold:#c9920e; --line:#e7d9c8; --soft:#f7ecdc; --ok:#1c6b3c; --ok-soft:#e4f2e7;
+    --field:#ffffff; --shadow:0 10px 28px rgba(91,52,24,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d140e; --surface:#2a1d13; --ink:#f7ecdc; --muted:#cbb49c;
+      --cafe:#3a2413; --cafe-ink:#fff7ec; --chile:#e0584c; --chile-dark:#c74337;
+      --gold:#e0aa2e; --line:#4a3524; --soft:#352414; --ok:#6fce93; --ok-soft:#1e3527;
+      --field:#241811; --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size:19px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+
+  /* ---------- Encabezado ---------- */
+  header.band{background:var(--cafe); color:var(--cafe-ink); margin:0 0 26px}
+  .band-in{max-width:1020px; margin:0 auto; padding:26px 18px 24px}
+  .band h1{margin:0 0 6px; font-size:clamp(27px,5.4vw,40px); line-height:1.15; letter-spacing:.2px}
+  .band p{margin:0 0 16px; font-size:19px; color:#f3dfc4; max-width:640px}
+  .band .row{display:flex; flex-wrap:wrap; gap:12px}
+  .btn-catalogo{
+    display:inline-flex; align-items:center; gap:9px; min-height:52px; padding:10px 20px;
+    background:var(--gold); color:#2b1a10; font-weight:700; font-size:18px;
+    border-radius:12px; text-decoration:none;
+  }
+  .btn-catalogo:active{transform:translateY(1px)}
+  .privado{
+    display:inline-flex; align-items:center; gap:9px; margin:0 0 16px;
+    border:2px solid var(--gold); border-radius:99px; padding:8px 16px;
+    font-weight:700; font-size:16.5px; color:#ffe9bd;
+  }
+  .privado svg{flex:0 0 auto}
+
+  h2.section{font-size:clamp(23px,4.4vw,30px); margin:34px 0 6px; line-height:1.2}
+  p.lead{margin:0 0 18px; color:var(--muted); max-width:680px}
+
+  /* ---------- Menú de herramientas ---------- */
+  .menu{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media (max-width:820px){ .menu{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .menu{grid-template-columns:1fr} }
+  .tool{
+    text-align:left; cursor:pointer; background:var(--surface); color:var(--ink);
+    border:2px solid var(--line); border-radius:16px; padding:18px;
+    font:inherit; display:flex; gap:14px; align-items:flex-start; min-height:104px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .tool:hover{border-color:var(--gold)}
+  .tool[aria-pressed="true"]{border-color:var(--chile); box-shadow:var(--shadow)}
+  .tool .ico{
+    flex:0 0 52px; width:52px; height:52px; border-radius:14px; background:var(--soft);
+    display:flex; align-items:center; justify-content:center; color:var(--chile);
+  }
+  .tool .ico svg{width:28px; height:28px}
+  .tool b{display:block; font-size:20px; line-height:1.25; margin-bottom:3px}
+  .tool span{color:var(--muted); font-size:16.5px; line-height:1.4; display:block}
+
+  /* ---------- Asistente paso a paso ---------- */
+  #asistente{margin-top:30px; display:none}
+  #asistente.open{display:block}
+  .card{background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px; font-size:26px; line-height:1.2}
+  .progress-row{display:flex; align-items:center; gap:14px; margin:14px 0 20px}
+  .progress{flex:1; height:12px; border-radius:99px; background:var(--soft); overflow:hidden}
+  .progress i{display:block; height:100%; width:0; background:var(--chile); border-radius:99px; transition:width .25s}
+  .progress-row span{font-weight:700; color:var(--muted); font-size:16px; white-space:nowrap}
+  label.q{display:block; font-size:23px; font-weight:700; line-height:1.3; margin-bottom:6px}
+  p.help{margin:0 0 14px; color:var(--muted); font-size:17.5px}
+  input[type="text"], input[type="number"], input[type="date"], select, textarea{
+    width:100%; font:inherit; font-size:21px; color:var(--ink); background:var(--field);
+    border:2px solid var(--line); border-radius:12px; padding:14px 16px; min-height:60px;
+  }
+  textarea{min-height:120px; resize:vertical}
+  input:focus, select:focus, textarea:focus{outline:3px solid var(--gold); outline-offset:1px; border-color:var(--gold)}
+  .error{display:none; margin-top:10px; color:var(--chile); font-weight:700; font-size:17px}
+  .error.show{display:block}
+  .nav{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap}
+  .btn{
+    font:inherit; font-weight:700; font-size:19px; cursor:pointer; border-radius:12px;
+    min-height:58px; padding:12px 26px; border:2px solid var(--line);
+    background:var(--surface); color:var(--ink); display:inline-flex; align-items:center; gap:9px;
+  }
+  .btn.primary{background:var(--chile); border-color:var(--chile); color:#fff; flex:1; justify-content:center}
+  .btn.primary:active{background:var(--chile-dark)}
+  .btn.gold{background:var(--gold); border-color:var(--gold); color:#2b1a10}
+  .btn:active{transform:translateY(1px)}
+  .btn[hidden]{display:none}
+
+  /* ---------- Resultado ---------- */
+  .result h3{margin:26px 0 8px; font-size:22px}
+  .result h3:first-of-type{margin-top:6px}
+  textarea.resumen{font-size:18.5px; min-height:190px; background:var(--soft)}
+  .copied{display:none; margin-top:10px; background:var(--ok-soft); color:var(--ok);
+    font-weight:700; border-radius:10px; padding:12px 16px; font-size:17.5px}
+  .copied.show{display:block}
+  ol.steps{margin:0; padding-left:0; list-style:none; counter-reset:paso}
+  ol.steps li{
+    counter-increment:paso; position:relative; padding:12px 0 12px 56px;
+    border-bottom:1px solid var(--line); font-size:18.5px;
+  }
+  ol.steps li:last-child{border-bottom:none}
+  ol.steps li::before{
+    content:counter(paso); position:absolute; left:0; top:9px;
+    width:40px; height:40px; border-radius:50%; background:var(--cafe); color:var(--cafe-ink);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:19px;
+  }
+  ol.steps b{color:var(--chile)}
+  .aviso{
+    margin-top:18px; border:2px solid var(--gold); background:var(--soft);
+    border-radius:12px; padding:14px 18px; font-size:17.5px;
+  }
+
+  /* ---------- Reglas / ayuda ---------- */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr} }
+  .panel{background:var(--surface); border:2px solid var(--line); border-radius:16px; padding:20px}
+  .panel h3{margin:0 0 10px; font-size:21px}
+  ul.check{margin:0; padding:0; list-style:none}
+  ul.check li{padding:8px 0 8px 34px; position:relative; font-size:18px; border-bottom:1px solid var(--line)}
+  ul.check li:last-child{border-bottom:none}
+  ul.check li::before{
+    content:""; position:absolute; left:2px; top:15px; width:16px; height:9px;
+    border-left:4px solid var(--ok); border-bottom:4px solid var(--ok); transform:rotate(-45deg);
+  }
+  footer{margin-top:38px; color:var(--muted); font-size:16.5px; text-align:center}
+  footer a{color:var(--chile); font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band-in">
+    <p class="privado">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Solo para ti, Rober — el cliente no ve esta página
+    </p>
+    <h1>¿Qué quieres cambiar en tu catálogo?</h1>
+    <p>Elige una herramienta y te guío paso a paso, una pregunta a la vez. Al final te dejo el cambio listo para copiar y los pasos para hacerlo tú mismo.</p>
+    <div class="row">
+      <a class="btn-catalogo" href="https://rinmarproducts.github.io/rinmar/" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        Ver mi catálogo
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2 class="section">Menú de herramientas</h2>
+  <p class="lead">Toca la herramienta que necesitas. Puedes hacer un cambio a la vez, con calma.</p>
+
+  <div class="menu" id="menu" role="group" aria-label="Herramientas del catálogo"></div>
+
+  <section id="asistente" aria-live="polite">
+    <div class="card">
+      <h2 id="wiz-title"></h2>
+      <div class="progress-row">
+        <div class="progress" aria-hidden="true"><i id="wiz-bar"></i></div>
+        <span id="wiz-count"></span>
+      </div>
+      <div id="wiz-body"></div>
+      <p class="error" id="wiz-error"></p>
+      <div class="nav">
+        <button type="button" class="btn" id="btn-back">← Atrás</button>
+        <button type="button" class="btn primary" id="btn-next">Siguiente →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section">Reglas de oro</h2>
+  <p class="lead">Con estas reglas tu catálogo no se descompone. Y recuerda: estas herramientas viven solo aquí, en tu cuenta. No están en tu catálogo público y no compartas el enlace de esta página con clientes; a ellos mándales solo el enlace del catálogo.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Antes de tocar</h3>
+      <ul class="check">
+        <li>Haz <b>un solo cambio</b> a la vez.</li>
+        <li>Apunta el precio o texto que vas a cambiar, por si quieres regresarlo.</li>
+        <li>Tu contraseña de GitHub no se la des a nadie. Nadie te la debe pedir por mensaje.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Al cambiar</h3>
+      <ul class="check">
+        <li>Cambia <b>solo el número o el texto</b>. No borres comillas, comas ni símbolos.</li>
+        <li>Al terminar, espera 1 o 2 minutos y abre tu catálogo para revisar.</li>
+        <li>Si se ve mal, no sigas tocando: sigue los pasos de «Si algo sale mal».</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section">Si algo sale mal</h2>
+  <p class="lead">No te preocupes: todo cambio se puede deshacer.</p>
+  <div class="card">
+    <ol class="steps">
+      <li>Deja de tocar. No borres nada más.</li>
+      <li>Entra a <b>github.com</b> con tu cuenta <b>rinmarproducts</b> y abre el repositorio de tu catálogo.</li>
+      <li>Busca el botón <b>History</b> (historial). Ahí está la lista de cambios, del más nuevo al más viejo.</li>
+      <li>Abre el cambio que acabas de hacer y toca <b>Revert</b> (deshacer). Confirma con <b>Commit</b>.</li>
+      <li>Espera 1 o 2 minutos y abre tu catálogo: debe verse como antes.</li>
+      <li>Si no te sale, cópiame el texto de tu cambio desde esta herramienta y mándamelo. Con eso lo arreglo en cuanto lo vea.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Tu catálogo: <a href="https://rinmarproducts.github.io/rinmar/" target="_blank" rel="noopener">rinmarproducts.github.io/rinmar</a><br>
+    Rinmar · Bakersfield, CA · (661) 244-7037
+  </footer>
+</main>
+
+<script>
+var ICONS = {
+  precio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>',
+  agregar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 2v4M10 4h4"/></svg>',
+  quitar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+  foto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+  promo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+  datos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+};
+
+var UNIDADES = ["por libra","por paquete","por costal","por caja","por bolsa","por pieza","otro"];
+
+var TOOLS = [
+  {
+    id:"precio", icon:"precio", title:"Cambiar un precio",
+    desc:"Subir o bajar el precio de un producto que ya está en el catálogo.",
+    fields:[
+      {id:"producto", label:"¿Qué producto es?", help:"Escríbelo como se ve en tu catálogo. Ejemplo: Chile guajillo.", type:"text", placeholder:"Ejemplo: Chile guajillo", required:true},
+      {id:"actual", label:"¿Cuánto cuesta ahorita?", help:"El precio que se ve hoy en el catálogo, sin el signo de pesos.", type:"number", placeholder:"Ejemplo: 8", required:true},
+      {id:"nuevo", label:"¿Cuánto va a costar ahora?", help:"El precio nuevo, sin el signo de pesos. Ejemplo: 7.50", type:"number", placeholder:"Ejemplo: 7.50", required:true},
+      {id:"unidad", label:"¿Ese precio es por qué?", help:"Elige cómo se vende ese producto.", type:"select", options:UNIDADES, required:true}
+    ],
+    resumen:function(v){
+      return "CAMBIO EN MI CATÁLOGO — PRECIO\n" +
+        "Producto: " + v.producto + "\n" +
+        "Precio de ahora: " + money(v.actual) + " " + v.unidad + "\n" +
+        "Precio nuevo: " + money(v.nuevo) + " " + v.unidad + "\n" +
+        "Catálogo: https://rinmarproducts.github.io/rinmar/";
+    },
+    pasos:function(v){
+      return [
+        "Abre <b>github.com</b> en tu teléfono o computadora e inicia sesión con tu cuenta <b>rinmarproducts</b>.",
+        "Abre el repositorio de tu catálogo y toca el archivo <b>index.html</b>.",
+        "Toca el lápiz (<b>Edit</b>) para poder cambiarlo.",
+        "Busca el producto: en computadora aprieta <b>Ctrl + F</b> y escribe <b>" + esc(v.producto) + "</b>. En teléfono, usa «Buscar en la página» del navegador.",
+        "Junto a ese producto vas a ver el precio <b>" + esc(String(v.actual)) + "</b>. Cámbialo por <b>" + esc(String(v.nuevo)) + "</b>. Cambia solo el número: no borres comillas ni comas.",
+        "Baja hasta el final y toca <b>Commit changes</b> para guardar.",
+        "Espera 1 o 2 minutos, abre tu catálogo y revisa que " + esc(v.producto) + " ya diga <b>" + money(v.nuevo) + "</b>."
+      ];
+    }
+  },
+  {
+    id:"agregar", icon:"agregar", title:"Agregar un producto",
+    desc:"Poner un producto nuevo con su precio para que la gente lo pueda pedir.",
+    fields:[
+      {id:"producto", label:"¿Qué producto vas a agregar?", help:"Nombre corto y claro. Ejemplo: Chile morita.", type:"text", placeholder:"Ejemplo: Chile morita", required:true},
+      {id:"precio", label:"¿Cuánto va a costar?", help:"El precio de venta, sin el signo de pesos.", type:"number", placeholder:"Ejemplo: 9", required:true},
+      {id:"unidad", label:"¿Ese precio es por qué?", help:"Elige cómo se vende.", type:"select", options:UNIDADES, required:true},
+      {id:"descripcion", label:"¿Algo que el cliente deba saber?", help:"Opcional. Ejemplo: bolsa de 1 libra, listo para la salsa. Si no, déjalo vacío y toca Siguiente.", type:"text", placeholder:"Ejemplo: Bolsa de 1 libra", required:false},
+      {id:"foto", label:"¿Ya tienes la foto del producto?", help:"La foto real de tu producto se vende mejor que una de internet.", type:"select", options:["Sí, ya la tengo en mi teléfono","Todavía no, la tomo después"], required:true}
+    ],
+    resumen:function(v){
+      var t = "CAMBIO EN MI CATÁLOGO — PRODUCTO NUEVO\n" +
+        "Producto: " + v.producto + "\n" +
+        "Precio: " + money(v.precio) + " " + v.unidad + "\n";
+      if (v.descripcion) t += "Nota para el cliente: " + v.descripcion + "\n";
+      t += "Foto: " + v.foto + "\n" +
+        "Catálogo: https://rinmarproducts.github.io/rinmar/";
+      return t;
+    },
+    pasos:function(v){
+      return [
+        "Primero toma la foto real de <b>" + esc(v.producto) + "</b> con buena luz, sobre tu mesa. Guárdala en tu teléfono.",
+        "Abre <b>github.com</b>, inicia sesión con <b>rinmarproducts</b> y abre el repositorio de tu catálogo.",
+        "Este cambio lleva foto y precio juntos, y un error chiquito puede tumbar la página. Por eso aquí lo seguro es: copia el texto de arriba y mándamelo en un solo mensaje.",
+        "En cuanto lo vea, lo agrego el mismo día y te confirmo. El enlace de tu catálogo no cambia.",
+        "Mientras tanto, puedes venderlo por Marketplace con la misma foto y el precio de <b>" + money(v.precio) + " " + esc(v.unidad) + "</b>."
+      ];
+    }
+  },
+  {
+    id:"quitar", icon:"quitar", title:"Quitar o marcar agotado",
+    desc:"Cuando se te acaba un producto y no quieres que te lo pidan.",
+    fields:[
+      {id:"producto", label:"¿Qué producto se acabó?", help:"Escríbelo como se ve en tu catálogo.", type:"text", placeholder:"Ejemplo: Hojas Selecta Jumbo", required:true},
+      {id:"accion", label:"¿Qué quieres hacer?", help:"«Agotado» lo deja visible pero sin poder pedirse. «Quitarlo» lo borra del catálogo.", type:"select", options:["Marcarlo AGOTADO por ahora","Quitarlo del catálogo"], required:true},
+      {id:"regresa", label:"¿Cuándo regresa? (si sabes)", help:"Opcional. Ejemplo: el viernes, o la próxima semana. Si no sabes, déjalo vacío.", type:"text", placeholder:"Ejemplo: El viernes", required:false}
+    ],
+    resumen:function(v){
+      var t = "CAMBIO EN MI CATÁLOGO — AGOTADO\n" +
+        "Producto: " + v.producto + "\n" +
+        "Lo que quiero: " + v.accion + "\n";
+      if (v.regresa) t += "Regresa: " + v.regresa + "\n";
+      t += "Catálogo: https://rinmarproducts.github.io/rinmar/";
+      return t;
+    },
+    pasos:function(v){
+      return [
+        "Abre <b>github.com</b>, inicia sesión con <b>rinmarproducts</b> y abre el repositorio de tu catálogo.",
+        "Abre <b>index.html</b>, toca el lápiz (<b>Edit</b>) y busca <b>" + esc(v.producto) + "</b> con Ctrl + F o «Buscar en la página».",
+        "No borres el bloque completo del producto: si se borra una coma de más, la página se puede caer.",
+        "Lo seguro: copia el texto de arriba y mándamelo. Lo marco agotado o lo quito y te confirmo el mismo día.",
+        "Mientras tanto, si un cliente lo pide por WhatsApp, respóndele que está agotado" + (v.regresa ? " y que regresa <b>" + esc(v.regresa) + "</b>." : ".")
+      ];
+    }
+  },
+  {
+    id:"foto", icon:"foto", title:"Cambiar una foto",
+    desc:"Poner la foto real de tu producto en lugar de la que se ve ahorita.",
+    fields:[
+      {id:"producto", label:"¿De qué producto es la foto?", help:"Escríbelo como se ve en tu catálogo. Ejemplo: Chile California.", type:"text", placeholder:"Ejemplo: Chile California", required:true},
+      {id:"nota", label:"¿Cómo es la foto nueva?", help:"Opcional. Ejemplo: bolsa de 1 libra sobre la mesa, se ven los chiles. Si no, déjalo vacío.", type:"text", placeholder:"Ejemplo: Bolsa de 1 libra, chiles a la vista", required:false}
+    ],
+    resumen:function(v){
+      var t = "CAMBIO EN MI CATÁLOGO — FOTO\n" +
+        "Producto: " + v.producto + "\n" +
+        "Foto nueva: la mando en este mismo chat\n";
+      if (v.nota) t += "Cómo es: " + v.nota + "\n";
+      t += "Catálogo: https://rinmarproducts.github.io/rinmar/";
+      return t;
+    },
+    pasos:function(v){
+      return [
+        "Toma la foto real de <b>" + esc(v.producto) + "</b>: buena luz, fondo limpio, que el producto llene la foto.",
+        "Mándame la foto aquí en el chat junto con el texto de arriba, en el mismo mensaje si puedes.",
+        "Yo le arreglo solo el fondo y la luz, sin cambiar tu producto, y te la muestro antes de subirla.",
+        "Cuando me des el sí, la subo al catálogo y te confirmo. El enlace no cambia."
+      ];
+    }
+  },
+  {
+    id:"promo", icon:"promo", title:"Poner una promoción",
+    desc:"Precio especial por unos días, con las fechas claras para el cliente.",
+    fields:[
+      {id:"producto", label:"¿Qué producto va en promoción?", help:"Si son varios, escríbelos separados por comas.", type:"text", placeholder:"Ejemplo: Hojas Selecta Jumbo", required:true},
+      {id:"normal", label:"¿Precio normal?", help:"El precio de siempre, sin el signo de pesos.", type:"number", placeholder:"Ejemplo: 13", required:true},
+      {id:"promo", label:"¿Precio de promoción?", help:"El precio especial, sin el signo de pesos.", type:"number", placeholder:"Ejemplo: 11", required:true},
+      {id:"unidad", label:"¿Ese precio es por qué?", help:"Elige cómo se vende.", type:"select", options:UNIDADES, required:true},
+      {id:"inicio", label:"¿Qué día empieza?", help:"Toca la fecha y elige el día en el calendario.", type:"date", required:true},
+      {id:"fin", label:"¿Qué día termina?", help:"El último día de la promoción.", type:"date", required:true}
+    ],
+    resumen:function(v){
+      return "CAMBIO EN MI CATÁLOGO — PROMOCIÓN\n" +
+        "Producto: " + v.producto + "\n" +
+        "Precio normal: " + money(v.normal) + " " + v.unidad + "\n" +
+        "Precio de promoción: " + money(v.promo) + " " + v.unidad + "\n" +
+        "Empieza: " + fecha(v.inicio) + "\n" +
+        "Termina: " + fecha(v.fin) + "\n" +
+        "Catálogo: https://rinmarproducts.github.io/rinmar/";
+    },
+    pasos:function(v){
+      return [
+        "Copia el texto de arriba y mándamelo. La promoción va con letrero arriba en tu catálogo, con días y precios claros, para que ningún cliente diga que ahí no decía.",
+        "El día que termina (<b>" + fecha(v.fin) + "</b>) el precio regresa solo a <b>" + money(v.normal) + "</b>, como lo dejamos programado.",
+        "Para que se mire mucho: publícala en tu Página, en tu historia y en tu estado de WhatsApp el día que empieza.",
+        "Si quieres cambiarla o alargarla, vuelve a esta herramienta y arma el cambio nuevo."
+      ];
+    }
+  },
+  {
+    id:"datos", icon:"datos", title:"Cambiar teléfono, horario o entrega",
+    desc:"Los datos que el cliente ve para llamarte, venir o pedir entrega.",
+    fields:[
+      {id:"dato", label:"¿Qué dato quieres cambiar?", help:"Elige uno. Si son varios, haz la herramienta otra vez por cada uno.", type:"select",
+        options:["Teléfono","Horario","Dirección para recoger","Precio de entrega por milla","Otra cosa"], required:true},
+      {id:"actual", label:"¿Cómo dice ahorita?", help:"Escríbelo como se ve hoy en el catálogo.", type:"text", placeholder:"Ejemplo: Lunes a sábado 8 AM – 6 PM", required:true},
+      {id:"nuevo", label:"¿Cómo debe decir ahora?", help:"El texto nuevo, completo.", type:"text", placeholder:"Ejemplo: Lunes a sábado 8 AM – 7 PM", required:true}
+    ],
+    resumen:function(v){
+      return "CAMBIO EN MI CATÁLOGO — DATO\n" +
+        "Dato: " + v.dato + "\n" +
+        "Dice ahorita: " + v.actual + "\n" +
+        "Debe decir: " + v.nuevo + "\n" +
+        "Catálogo: https://rinmarproducts.github.io/rinmar/";
+    },
+    pasos:function(v){
+      return [
+        "Abre <b>github.com</b>, inicia sesión con <b>rinmarproducts</b> y abre el repositorio de tu catálogo.",
+        "Abre <b>index.html</b>, toca el lápiz (<b>Edit</b>) y busca el texto de ahora: <b>" + esc(v.actual) + "</b>.",
+        "Cámbialo por: <b>" + esc(v.nuevo) + "</b>. Cambia solo el texto, sin borrar comillas ni símbolos de alrededor.",
+        "Si el texto aparece en más de un lugar (por ejemplo, el teléfono), cámbialo en todos los lugares donde salga.",
+        "Baja y toca <b>Commit changes</b>. Espera 1 o 2 minutos y revisa tu catálogo."
+      ];
+    }
+  }
+];
+
+/* ---------- Utilidades ---------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function money(v){
+  var n = parseFloat(v);
+  if (isNaN(n)) return "$" + v;
+  return "$" + (n % 1 === 0 ? String(n) : n.toFixed(2));
+}
+function fecha(v){
+  if (!v) return "";
+  var d = new Date(v + "T12:00:00");
+  if (isNaN(d)) return v;
+  return d.toLocaleDateString("es-MX", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+
+/* ---------- Menú ---------- */
+var menu = document.getElementById("menu");
+TOOLS.forEach(function(tool){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "tool";
+  b.setAttribute("aria-pressed", "false");
+  b.dataset.tool = tool.id;
+  b.innerHTML = '<span class="ico" aria-hidden="true">' + ICONS[tool.icon] + '</span>' +
+    '<span><b>' + esc(tool.title) + '</b><span>' + esc(tool.desc) + '</span></span>';
+  b.addEventListener("click", function(){ startTool(tool); });
+  menu.appendChild(b);
+});
+
+/* ---------- Asistente ---------- */
+var current = null, step = 0, values = {};
+var box = document.getElementById("asistente");
+var titleEl = document.getElementById("wiz-title");
+var bodyEl = document.getElementById("wiz-body");
+var barEl = document.getElementById("wiz-bar");
+var countEl = document.getElementById("wiz-count");
+var errorEl = document.getElementById("wiz-error");
+var btnBack = document.getElementById("btn-back");
+var btnNext = document.getElementById("btn-next");
+
+function startTool(tool){
+  current = tool; step = 0; values = {};
+  var btns = menu.querySelectorAll(".tool");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].setAttribute("aria-pressed", btns[i].dataset.tool === tool.id ? "true" : "false");
+  }
+  box.classList.add("open");
+  render();
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function totalSteps(){ return current.fields.length + 1; } /* + resultado */
+
+function render(){
+  errorEl.classList.remove("show");
+  titleEl.textContent = current.title;
+  var total = totalSteps();
+  countEl.textContent = "Paso " + (step + 1) + " de " + total;
+  barEl.style.width = Math.round(((step + 1) / total) * 100) + "%";
+  btnBack.hidden = step === 0;
+
+  if (step < current.fields.length){
+    var f = current.fields[step];
+    btnNext.textContent = step === current.fields.length - 1 ? "Ver mi cambio listo →" : "Siguiente →";
+    var control = "";
+    if (f.type === "select"){
+      control = '<select id="field" aria-label="' + esc(f.label) + '">' +
+        f.options.map(function(o){
+          return '<option value="' + esc(o) + '"' + (values[f.id] === o ? " selected" : "") + '>' + esc(o) + '</option>';
+        }).join("") + '</select>';
+    } else if (f.type === "number"){
+      control = '<input id="field" type="number" inputmode="decimal" step="0.01" min="0" placeholder="' +
+        esc(f.placeholder || "") + '" value="' + esc(values[f.id] || "") + '" aria-label="' + esc(f.label) + '">';
+    } else if (f.type === "date"){
+      control = '<input id="field" type="date" value="' + esc(values[f.id] || "") + '" aria-label="' + esc(f.label) + '">';
+    } else {
+      control = '<input id="field" type="text" placeholder="' + esc(f.placeholder || "") +
+        '" value="' + esc(values[f.id] || "") + '" aria-label="' + esc(f.label) + '">';
+    }
+    bodyEl.innerHTML =
+      '<label class="q" for="field">' + esc(f.label) + '</label>' +
+      '<p class="help">' + esc(f.help) + '</p>' + control;
+    var input = document.getElementById("field");
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); next(); }
+    });
+    if (f.type === "text" || f.type === "number") input.focus();
+  } else {
+    renderResult();
+  }
+}
+
+function renderResult(){
+  btnNext.textContent = "Hacer otro cambio";
+  var resumen = current.resumen(values);
+  var pasos = current.pasos(values).map(function(p){ return "<li>" + p + "</li>"; }).join("");
+  bodyEl.innerHTML =
+    '<div class="result">' +
+      '<h3>Tu cambio, listo para copiar</h3>' +
+      '<p class="help">Este texto dice exactamente qué cambiar. Cópialo y mándamelo en un solo mensaje, o úsalo de guía para hacerlo tú con los pasos de abajo.</p>' +
+      '<textarea class="resumen" id="resumen" readonly aria-label="Texto de tu cambio listo para copiar">' + esc(resumen) + '</textarea>' +
+      '<div class="nav">' +
+        '<button type="button" class="btn primary" id="btn-copy">Copiar el texto</button>' +
+        '<button type="button" class="btn gold" id="btn-save">Guardarlo en mi teléfono</button>' +
+      '</div>' +
+      '<p class="copied" id="copied">¡Copiado! Ahora pégalo en tu mensaje.</p>' +
+      '<h3>Hazlo tú, paso a paso</h3>' +
+      '<ol class="steps">' + pasos + '</ol>' +
+      '<div class="aviso"><b>Recuerda:</b> un cambio a la vez, y cambia solo el número o el texto. Si algo se ve mal, sigue los pasos de «Si algo sale mal» más abajo: todo se puede deshacer.</div>' +
+    '</div>';
+
+  document.getElementById("btn-copy").addEventListener("click", function(){
+    var ta = document.getElementById("resumen");
+    var done = function(){
+      var c = document.getElementById("copied");
+      c.classList.add("show");
+      setTimeout(function(){ c.classList.remove("show"); }, 4000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, function(){ fallbackCopy(ta); done(); });
+    } else {
+      fallbackCopy(ta); done();
+    }
+  });
+
+  document.getElementById("btn-save").addEventListener("click", function(){
+    var blob = new Blob([resumen], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "cambio-catalogo-rinmar.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+}
+
+function fallbackCopy(ta){
+  ta.removeAttribute("readonly");
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  try { document.execCommand("copy"); } catch(e){}
+  ta.setAttribute("readonly", "");
+}
+
+function next(){
+  if (!current) return;
+  if (step >= current.fields.length){
+    /* Resultado: empezar de nuevo */
+    box.classList.remove("open");
+    var btns = menu.querySelectorAll(".tool");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", "false");
+    current = null;
+    document.querySelector("h2.section").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  var f = current.fields[step];
+  var input = document.getElementById("field");
+  var val = input.value.trim();
+  if (f.required && !val){
+    errorEl.textContent = "Falta este dato. Escríbelo y toca Siguiente.";
+    errorEl.classList.add("show");
+    input.focus();
+    return;
+  }
+  if (f.type === "number" && val && (isNaN(parseFloat(val)) || parseFloat(val) < 0)){
+    errorEl.textContent = "Escribe solo el número, sin signo de pesos. Ejemplo: 7.50";
+    errorEl.classList.add("show");
+    input.focus();
+    return;
+  }
+  values[f.id] = val;
+  step++;
+  render();
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+btnNext.addEventListener("click", next);
+btnBack.addEventListener("click", function(){
+  if (!current || step === 0) return;
+  if (step < current.fields.length){
+    var f = current.fields[step];
+    var input = document.getElementById("field");
+    if (input) values[f.id] = input.value.trim();
+  }
+  step--;
+  render();
+});
+</script>
+</body>
+</html>
