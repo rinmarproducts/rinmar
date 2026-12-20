@@ -45,7 +45,8 @@ a{color:inherit}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background .15s ease}
 .btn:active{transform:scale(.97)}
-.btn-wa{background:var(--wa);color:#fff}
+.btn-wa{background:var(--wa);color:#fff;animation:wa-pulse 1.6s ease-in-out infinite}
+@keyframes wa-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}50%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(37,211,102,0)}}
 .btn-wa:hover{background:var(--wa-deep)}
 .btn-call{background:rgba(255,248,236,.12);color:#fff8ec;border-color:rgba(255,248,236,.65);backdrop-filter:blur(3px)}
 .btn svg{width:22px;height:22px;flex:none}
