@@ -316,7 +316,8 @@ h2{border-bottom:3px solid #d97706;padding-bottom:4px}
 </header>
 
 <nav class="catnav" aria-label="Categorías">
-  <div class="wrap">
+  <div class="wrap" style="align-items:center">
+    <button type="button" id="menuBtn" aria-label="Menú" style="flex:none;font-size:24px;line-height:1;padding:8px 14px;border-radius:999px;background:var(--chip);color:var(--cafe);border:1px solid var(--line);font-weight:700;cursor:pointer">☰</button>
     <a href="#chiles">Chiles secos</a>
     <a href="#hojas">Hojas para tamales</a>
     <a href="#granos">Granos y costales</a>
@@ -325,6 +326,23 @@ h2{border-bottom:3px solid #d97706;padding-bottom:4px}
     <a href="#mayoreo">Mayoreo</a>
   </div>
 </nav>
+<div id="menuLista" style="display:none;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 16px">
+  <a href="#chiles" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🌶️ Chiles secos</a>
+  <a href="#hojas" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🫔 Hojas para tamales</a>
+  <a href="#granos" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🌽 Granos y costales</a>
+  <a href="#semillas" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🌻 Semillas y más</a>
+  <a href="#desechables" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🥤 Desechables</a>
+  <a href="#mayoreo" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none">📦 Mayoreo</a>
+</div>
+<script>
+document.getElementById('menuBtn').addEventListener('click',function(){
+  var m=document.getElementById('menuLista');
+  m.style.display=(m.style.display==='none'||m.style.display==='')?'block':'none';
+});
+document.querySelectorAll('#menuLista a').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('menuLista').style.display='none';});
+});
+</script>
 
 <main class="wrap">
 <div style="background:#8a1f1f;color:#fff;padding:14px 16px;border-radius:14px;margin:14px 0;text-align:center"><div style="font-size:22px;font-weight:800">🌶️ OFERTA DE CHILES 🌶️</div><div style="font-size:16px;margin-top:4px">Lunes, martes y miércoles 21, 22 y 23 de diciembre</div><div style="font-size:14px;margin-top:4px">Guajillo $6.50 · California $5 · Pasilla ancho $6.50 · Árbol tostado $5.50 · Pulla $6.50 · Morita $5 · Ancho $6.50 · Mulato $8 · Negro $8 · Japonés $4 · Cascabel $10.50 · Chiltepín $45 / libra</div></div>
