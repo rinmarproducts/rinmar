@@ -318,6 +318,9 @@ h2{border-bottom:3px solid #d97706;padding-bottom:4px}
 <nav class="catnav" aria-label="Categorías">
   <div class="wrap" style="align-items:center">
     <button type="button" id="menuBtn" aria-label="Menú" style="flex:none;font-size:24px;line-height:1;padding:8px 14px;border-radius:999px;background:var(--chip);color:var(--cafe);border:1px solid var(--line);font-weight:700;cursor:pointer">☰</button>
+    <button type="button" id="lupaBtn" aria-label="Buscar" style="flex:none;font-size:20px;line-height:1;padding:8px 14px;border-radius:999px;background:var(--chip);color:var(--cafe);border:1px solid var(--line);cursor:pointer">🔍</button>
+    <span style="flex:1"></span>
+    <button type="button" id="carroBtn" aria-label="Ver mi carrito" style="flex:none;font-size:20px;line-height:1;padding:8px 14px;border-radius:999px;background:var(--chip);color:var(--cafe);border:1px solid var(--line);cursor:pointer">🛒</button>
     <a href="#chiles">Chiles secos</a>
     <a href="#hojas">Hojas para tamales</a>
     <a href="#granos">Granos y costales</a>
@@ -326,6 +329,16 @@ h2{border-bottom:3px solid #d97706;padding-bottom:4px}
     <a href="#mayoreo">Mayoreo</a>
   </div>
 </nav>
+<script>
+document.getElementById('lupaBtn').addEventListener('click',function(){
+  var b=document.getElementById('buscador');
+  if(b){b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){b.focus();},400);}
+});
+document.getElementById('carroBtn').addEventListener('click',function(){
+  var c=document.getElementById('cartBtn');
+  if(c){c.click();}
+});
+</script>
 <div id="menuLista" style="display:none;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 16px">
   <a href="#chiles" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🌶️ Chiles secos</a>
   <a href="#hojas" style="display:block;padding:12px 4px;font-size:18px;font-weight:700;color:var(--cafe);text-decoration:none;border-bottom:1px solid var(--line)">🫔 Hojas para tamales</a>
