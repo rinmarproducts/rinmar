@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var es=document.getElementById('menuEs'), en=document.getElementById('menuEn');
-  if(es){es.addEventListener('click',function(ev){ev.preventDefault();var b=document.getElementById('idiomaEs');if(b)b.click();document.getElementById('menuLista').style.display='none';});}
+  if(es){es.addEventListener('click',function(ev){ev.preventDefault();location.reload();document.getElementById('menuLista').style.display='none';});}
   if(en){en.addEventListener('click',function(ev){ev.preventDefault();var b=document.getElementById('idiomaEn');if(b)b.click();document.getElementById('menuLista').style.display='none';});}
 });
 </script>
