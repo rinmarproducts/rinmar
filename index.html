@@ -61,9 +61,10 @@ a{color:inherit}
 .catnav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;background:var(--chip);color:var(--cafe);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
 .catnav a:hover{background:var(--surface2)}
 @media (max-width:680px){
-  .catnav{position:static}
-  .catnav .wrap{flex-wrap:wrap;overflow-x:visible}
-  .catnav a{padding:8px 13px;font-size:14px}
+  .catnav{position:sticky;top:0}
+  .catnav .wrap{flex-wrap:nowrap;overflow-x:visible;align-items:center}
+  .catnav a{display:none}
+  #carroBtn{margin-left:auto}
 }
 
 /* ---------- Sections ---------- */
