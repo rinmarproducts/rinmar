@@ -448,6 +448,17 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <p class="howto">Elige tus productos, agrégalos al <b>carrito</b> y envía tu pedido por WhatsApp.</p>
 
+
+<!-- ESPECIALES FIN DE AÑO (aparte, lun 28 a jue 31 dic 2026) -->
+<section id="especiales">
+  <div class="sec-head"><div class="rule"></div>
+    <h2>🎉 Especiales de fin de año · lunes 28 a jueves 31 de diciembre</h2>
+    <p>Precios especiales SOLO de lunes 28 a jueves 31 de diciembre de 2026, aparte de los precios normales. Pide tu especial al ordenar.</p>
+  </div>
+  <div style="margin-bottom:18px"><img src="assets/especiales-fin-ano.jpg" alt="Especiales de fin de año Rinmar: guajillo $6.50, pasilla ancho $6.50, pasilla negro $9, árbol tostado $5.50 por libra; plato 9 plano paquete de 125 $5.99; plato pozolero paquete de 125 $7.50" style="width:100%;border-radius:16px;display:block"></div>
+  <div class="grid" id="grid-especiales"></div>
+</section>
+
 <!-- CHILES -->
 <p class="sin-resultados" id="sinResultados">No se encontró ese producto. Escríbenos por WhatsApp y te ayudamos.</p>
 <section id="chiles">
@@ -700,6 +711,16 @@ function row(p){
     addControls(id) + '</div>';
 }
 function fill(id, items, fn){ document.getElementById(id).innerHTML = items.map(fn).join(''); }
+
+
+fill('grid-especiales', [
+  {nombre:'Chile guajillo · Especial fin de año', img:'guajillo-plato.jpg', det:'Especial lun 28 a jue 31 dic · solo con esta especial', precio:'$6.50', uni:'/ libra', antes:'$8'},
+  {nombre:'Chile pasilla ancho · Especial fin de año', img:'ancho-plato.jpg', det:'Especial lun 28 a jue 31 dic · solo con esta especial', precio:'$6.50', uni:'/ libra', antes:'$8'},
+  {nombre:'Chile pasilla negro · Especial fin de año', img:'negro-plato.jpg', det:'Especial lun 28 a jue 31 dic · solo con esta especial', precio:'$9', uni:'/ libra', antes:'$11'},
+  {nombre:'Chile de árbol tostado · Especial fin de año', img:'arbol-plato.jpg', det:'Especial lun 28 a jue 31 dic · solo con esta especial', precio:'$5.50', uni:'/ libra', antes:'$7'},
+  {nombre:'Plato 9 plano · Especial fin de año', img:'plato.jpg', det:'Paquete de 125 · Especial lun 28 a jue 31 dic', precio:'$5.99', uni:'/ paquete de 125'},
+  {nombre:'Plato pozolero · Especial fin de año', img:'pozolero.jpg', det:'Paquete de 125 · Especial lun 28 a jue 31 dic · solo con esta especial', precio:'$7.50', uni:'/ paquete de 125', antes:'$10'}
+], card);
 
 fill('grid-chiles', [
   {nombre:'Chile guajillo', img:'guajillo-plato.jpg', precio:'$8', uni:'/ libra'},
